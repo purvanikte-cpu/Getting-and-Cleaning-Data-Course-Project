@@ -1,0 +1,93 @@
+This project uses the Human Activity Recognition Using Smartphones Dataset. The objective was to clean and transform the raw data into a tidy dataset suitable for further analysis.
+
+The original dataset contains data collected from the accelerometer and gyroscope sensors of Samsung Galaxy S smartphones. Thirty volunteers performed six different activities while wearing the smartphone on their waist. Sensor signals were recorded and processed to generate a set of variables describing body movement and acceleration.
+
+Source Data
+
+The dataset was obtained from:
+
+Human Activity Recognition Using Smartphones Dataset
+
+Files used in the analysis:
+
+features.txt
+activity_labels.txt
+train/X_train.txt
+train/y_train.txt
+train/subject_train.txt
+test/X_test.txt
+test/y_test.txt
+test/subject_test.txt
+Variables
+Subject
+
+Subject identifier ranging from 1 to 30.
+
+Activity
+
+Activity performed by the subject. The six activities are:
+
+WALKING
+WALKING_UPSTAIRS
+WALKING_DOWNSTAIRS
+SITTING
+STANDING
+LAYING
+Measurement Variables
+
+The remaining variables represent mean and standard deviation measurements derived from accelerometer and gyroscope signals.
+
+Examples include:
+
+TimeBodyAccelerometer-mean()-X
+TimeBodyAccelerometer-mean()-Y
+TimeBodyAccelerometer-mean()-Z
+TimeBodyAccelerometer-std()-X
+TimeBodyAccelerometer-std()-Y
+TimeBodyAccelerometer-std()-Z
+FrequencyBodyGyroscope-mean()-X
+FrequencyBodyGyroscopeMagnitude-std()
+
+The variables describe time-domain and frequency-domain characteristics of body motion and acceleration.
+
+Variable Naming Conventions
+
+To improve readability, abbreviated variable names were replaced with descriptive terms:
+
+Original	Descriptive Name
+t	             Time
+f	           Frequency
+Acc	          Accelerometer
+Gyro	            Gyroscope
+Mag	           Magnitude
+BodyBody	      Body
+
+Examples:
+
+tBodyAcc-mean()-X → TimeBodyAccelerometer-mean()-X
+fBodyGyro-std()-Y → FrequencyBodyGyroscope-std()-Y
+Data Transformation Process
+
+The following steps were performed:
+
+Read the training and test datasets.
+Merged the training and test datasets into a single dataset.
+Added subject and activity identifiers.
+Extracted only variables containing mean() and std() measurements.
+Replaced activity identifiers with descriptive activity names.
+Renamed variables using descriptive labels.
+Grouped the data by Subject and Activity.
+Calculated the average of each variable for every Subject-Activity combination.
+Generated a second independent tidy dataset.
+Final Tidy Dataset
+
+The final dataset contains:
+
+180 observations
+68 variables
+
+Each row represents the average value of each measurement variable for a specific subject performing a specific activity.
+
+The final tidy dataset was exported as:
+
+tidy_dataset.txt
